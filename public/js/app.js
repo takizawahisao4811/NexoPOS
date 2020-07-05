@@ -81,7 +81,7 @@
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 0);
+/******/ 	return __webpack_require__(__webpack_require__.s = 2);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -81317,20 +81317,108 @@ window.MenuEvent = new EventEmitter();
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports.menu = __webpack_require__(/*! ./menu-element */ "./resources/js/components/menu-element.js");
-module.exports.submenu = __webpack_require__(/*! ./sub-menu-element */ "./resources/js/components/sub-menu-element.js");
+module.exports.menu = __webpack_require__(/*! ./ns-menu */ "./resources/js/components/ns-menu.js");
+module.exports.submenu = __webpack_require__(/*! ./ns-submenu */ "./resources/js/components/ns-submenu.js");
 module.exports.nsButton = __webpack_require__(/*! ./ns-button */ "./resources/js/components/ns-button.js");
+module.exports.nsCheckbox = __webpack_require__(/*! ./ns-checkbox */ "./resources/js/components/ns-checkbox.js");
+module.exports.nsCrud = __webpack_require__(/*! ./ns-crud */ "./resources/js/components/ns-crud.js");
 
 /***/ }),
 
-/***/ "./resources/js/components/menu-element.js":
-/*!*************************************************!*\
-  !*** ./resources/js/components/menu-element.js ***!
-  \*************************************************/
+/***/ "./resources/js/components/ns-button.js":
+/*!**********************************************!*\
+  !*** ./resources/js/components/ns-button.js ***!
+  \**********************************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-window.Vue.component('menu-element', {
+window.Vue.component('ns-button', {
+  data: function data() {
+    return {
+      clicked: false,
+      _save: 0
+    };
+  },
+  props: ['type', 'button', 'href'],
+  template: "\n    <div>\n        <button v-if=\"button\" :class=\"buttonclass\" class=\"rounded py-1 px-3 font-semibold\"><slot></slot></button>\n        <a v-if=\"!button\" :href=\"href\" :class=\"buttonclass\" class=\"rounded py-1 px-3 font-semibold\"><slot></slot></a>\n    </div>\n    ",
+  mounted: function mounted() {},
+  computed: {
+    buttonclass: function buttonclass() {
+      switch (type) {
+        case 'info':
+          return 'bg-blue-400 text-white';
+          break;
+
+        case 'success':
+          return 'bg-green-400 text-white';
+          break;
+
+        case 'danger':
+          return 'bg-red-400 text-white';
+          break;
+
+        case 'warning':
+          return 'bg-orange-400 text-white';
+          break;
+
+        default:
+          return 'bg-white text-gray-800';
+          break;
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/components/ns-checkbox.js":
+/*!************************************************!*\
+  !*** ./resources/js/components/ns-checkbox.js ***!
+  \************************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+window.Vue.component('ns-checkbox', {
+  data: function data() {
+    return {};
+  },
+  props: ['href', 'label'],
+  template: "\n    <div>\n        <div class=\"w-8 h-8 border-gray-400 border bg-gray-200\">\n            <i class=\"las la-check\"></i>\n        </div>\n    </div>\n    ",
+  mounted: function mounted() {
+    console.log('checkbox');
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/components/ns-crud.js":
+/*!********************************************!*\
+  !*** ./resources/js/components/ns-crud.js ***!
+  \********************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+Vue.component('ns-crud', {
+  data: function data() {
+    return {};
+  },
+  tempate: "\n    <table class=\"table w-full\">\n        <thead>\n            <tr class=\"text-gray-700 border-b border-gray-200\">\n                <th class=\"text-center px-2 border-gray-200 w-16 py-2\">ID</th>\n                <th class=\"text-left px-2 border-gray-200 py-2\">Product</th>\n                <th class=\"text-left px-2 border-gray-200 py-2\">Name</th>\n                <th class=\"text-left px-2 border-gray-200 py-2\">Price</th>\n                <th class=\"text-left px-2 border-gray-200 py-2\">Quantity</th>\n                <th class=\"text-left px-2 border-gray-200 py-2 w-16\"></th>\n            </tr>\n        </thead>\n        <tbody>\n            <tr class=\"border-gray-200 border\">\n                <td class=\"text-gray-700 font-sans border-gray-200 p-2\">\n                    <ns-checkbox></ns-checkbox>\n                </td>\n                <td class=\"text-gray-700 font-sans border-gray-200 p-2\">Product-21</td>\n                <td class=\"text-gray-700 font-sans border-gray-200 p-2\">Product-31</td>\n                <td class=\"text-gray-700 font-sans border-gray-200 p-2\">Product-41</td>\n                <td class=\"text-gray-700 font-sans border-gray-200 p-2\">Product-51</td>\n                <td class=\"text-gray-700 font-sans border-gray-200 p-2\">\n                    <button class=\"outline-none rounded-full w-24 text-sm p-1 border border-gray-400 hover:bg-blue-400 hover:text-white hover:border-transparent\"><i class=\"las la-ellipsis-h\"></i> {{ __( 'Options' ) }}</button>\n                </td>\n            </tr>\n        </tbody>\n    </table>\n    ",
+  methods: {},
+  mounted: function mounted() {
+    console.log('mounted');
+  }
+});
+
+/***/ }),
+
+/***/ "./resources/js/components/ns-menu.js":
+/*!********************************************!*\
+  !*** ./resources/js/components/ns-menu.js ***!
+  \********************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+window.Vue.component('ns-menu', {
   data: function data() {
     return {
       clicked: false,
@@ -81381,68 +81469,20 @@ window.Vue.component('menu-element', {
 
 /***/ }),
 
-/***/ "./resources/js/components/ns-button.js":
-/*!**********************************************!*\
-  !*** ./resources/js/components/ns-button.js ***!
-  \**********************************************/
+/***/ "./resources/js/components/ns-submenu.js":
+/*!***********************************************!*\
+  !*** ./resources/js/components/ns-submenu.js ***!
+  \***********************************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-window.Vue.component('ns-button', {
-  data: function data() {
-    return {
-      clicked: false,
-      _save: 0
-    };
-  },
-  props: ['type', 'button', 'href'],
-  template: "\n    <div>\n        <button v-if=\"button\" :class=\"buttonclass\" class=\"rounded py-1 px-3 font-semibold\"><slot></slot></button>\n        <a v-if=\"!button\" :href=\"href\" :class=\"buttonclass\" class=\"rounded py-1 px-3 font-semibold\"><slot></slot></a>\n    </div>\n    ",
-  mounted: function mounted() {},
-  computed: {
-    buttonclass: function buttonclass() {
-      switch (type) {
-        case 'info':
-          return 'bg-blue-400 text-white';
-          break;
-
-        case 'success':
-          return 'bg-green-400 text-white';
-          break;
-
-        case 'danger':
-          return 'bg-red-400 text-white';
-          break;
-
-        case 'warning':
-          return 'bg-orange-400 text-white';
-          break;
-
-        default:
-          return 'bg-white text-gray-800';
-          break;
-      }
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./resources/js/components/sub-menu-element.js":
-/*!*****************************************************!*\
-  !*** ./resources/js/components/sub-menu-element.js ***!
-  \*****************************************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
-
-window.Vue.component('sub-menu-element', {
+window.Vue.component('ns-submenu', {
   data: function data() {
     return {};
   },
   props: ['href', 'label'],
   template: "\n    <div>\n        <li>\n            <a :href=\"href\" class=\"py-2 border-l-8 border-blue-800 px-3 block bg-gray-800 text-gray-100\">\n                <slot></slot>\n            </a>\n        </li>\n    </div>\n    ",
-  mounted: function mounted() {
-    console.log(this);
-  }
+  mounted: function mounted() {}
 });
 
 /***/ }),
@@ -81505,26 +81545,14 @@ module.exports.EventEmitter = __webpack_require__(/*! ./event-emitter */ "./reso
 
 /***/ }),
 
-/***/ "./resources/sass/app.scss":
-/*!*********************************!*\
-  !*** ./resources/sass/app.scss ***!
-  \*********************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
-
-// removed by extract-text-webpack-plugin
-
-/***/ }),
-
-/***/ 0:
-/*!*************************************************************!*\
-  !*** multi ./resources/js/app.js ./resources/sass/app.scss ***!
-  \*************************************************************/
+/***/ 2:
+/*!***********************************!*\
+  !*** multi ./resources/js/app.js ***!
+  \***********************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! /var/www/html/nexopos-next/resources/js/app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! /var/www/html/nexopos-next/resources/sass/app.scss */"./resources/sass/app.scss");
+module.exports = __webpack_require__(/*! D:\public_html\NexoPOS-v4\resources\js\app.js */"./resources/js/app.js");
 
 
 /***/ })
