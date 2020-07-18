@@ -201,14 +201,14 @@ class CustomerCrud extends Crud
      */
     public function getColumns() {
         return [
-            'author'  =>  [
-                'label'  =>  __( 'Author' )
+            'name'  =>  [
+                'label'  =>  __( 'Name' )
             ],
-            'created_at'  =>  [
-                'label'  =>  __( 'Created_at' )
+            'surname'  =>  [
+                'label'  =>  __( 'Surname' )
             ],
-            'description'  =>  [
-                'label'  =>  __( 'Description' )
+            'group_id'  =>  [
+                'label'  =>  __( 'Group' )
             ],
             'email'  =>  [
                 'label'  =>  __( 'Email' )
@@ -216,31 +216,19 @@ class CustomerCrud extends Crud
             'gender'  =>  [
                 'label'  =>  __( 'Gender' )
             ],
-            'group_id'  =>  [
-                'label'  =>  __( 'Group_id' )
-            ],
-            'id'  =>  [
-                'label'  =>  __( 'Id' )
-            ],
-            'name'  =>  [
-                'label'  =>  __( 'Name' )
-            ],
             'phone'  =>  [
                 'label'  =>  __( 'Phone' )
             ],
             'pobox'  =>  [
                 'label'  =>  __( 'Pobox' )
             ],
-            'surname'  =>  [
-                'label'  =>  __( 'Surname' )
+            'author'  =>  [
+                'label'  =>  __( 'Author' )
             ],
-            'updated_at'  =>  [
-                'label'  =>  __( 'Updated_at' )
+            'created_at'  =>  [
+                'label'  =>  __( 'Created At' )
             ],
-            'uuid'  =>  [
-                'label'  =>  __( 'Uuid' )
-            ],
-                    ];
+        ];
     }
 
     /**
