@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Services\Crud;
 use App\Models\User;
 use Hook;
+use Exception;
 use {{ trim( $model_name ) }};
 
 class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends Crud
@@ -122,7 +123,8 @@ class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends Crud
                     'fields'    =>  [
                         @foreach( $Schema::getColumnListing( $table_name ) as $column )[
                             'type'  =>  'text',
-                            'label' =>  ucwords( $column )
+                            'name'  =>  '{{ $column }}',
+                            'label' =>  __( '{{ ucwords( $column ) }}' )
                         ], @endforeach
                     ]
                 ]
@@ -186,7 +188,7 @@ class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends Crud
     /**
      * Protect an access to a specific crud UI
      * @param array { namespace, id, type }
-     * @return array | throw AccessDeniedException
+     * @return array | throw Exception
     **/
     public function canAccess( $fields )
     {
@@ -199,7 +201,7 @@ class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends Crud
             ];
         }
 
-        throw new AccessDeniedException( __( 'You don\'t have access to that ressource' ) );
+        throw new Exception( __( 'You don\'t have access to that ressource' ) );
     }
 
     /**

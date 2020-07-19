@@ -41,7 +41,7 @@ const nsInput      =   Vue.component( 'ns-input', {
                 :id="field.name" :type="type || field.type || 'text'" 
                 :class="inputClass" class="form-input block w-full pr-12 sm:text-sm sm:leading-5 h-10" :placeholder="placeholder" />
         </div>
-        <p v-if="field.errors.length === 0" class="text-xs text-gray-500"><slot name="description"></slot></p>
+        <p v-if="! field.errors || field.errors.length === 0" class="text-xs text-gray-500"><slot name="description"></slot></p>
         <p v-for="error of field.errors" class="text-xs text-red-400">
             <slot v-if="error.identifier === 'required'" :name="error.identifier">This field is required.</slot>
             <slot v-if="error.identifier === 'email'" :name="error.identifier">This field must contain a valid email address.</slot>
