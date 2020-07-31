@@ -11,10 +11,9 @@ const nsCrud    =   Vue.component( 'ns-crud-form', {
         }
     }, 
     mounted() {
-        console.log( this );
         this.loadForm();
     },
-    props: [ 'src', 'create-link', 'field-class', 'return-link', 'submit-url', 'submit-method' ],
+    props: [ 'src', 'create-link', 'field-class', 'return-link', 'submit-url', 'submit-method', 'disable-tabs' ],
     computed: {
         activeTabFields() {
             for( identifier in this.form.tabs ) {
@@ -32,6 +31,11 @@ const nsCrud    =   Vue.component( 'ns-crud-form', {
             }
             this.form.tabs[ identifier ].active     =   true;
         },
+        /**
+         * Dpeca
+         * @param {Object} e Something
+         * @deprecated
+         */
         handleShowOptions( e ) {
             this.rows.forEach( row => {
                 if ( row.$id !== e.$id ) {
@@ -72,7 +76,6 @@ const nsCrud    =   Vue.component( 'ns-crud-form', {
             const request   =   nsHttpClient.get( `${this.src}` );
             request.subscribe( f => {
                 this.form    =   this.parseForm( f.data.form );
-                console.log( this.form );
             });
         },
         parseForm( form ) {
@@ -122,7 +125,7 @@ const nsCrud    =   Vue.component( 'ns-crud-form', {
                     <span><slot name="error-required">{{ error.identifier }}</slot></span>
                 </p>
             </div>
-            <div id="tabs-container" class="my-5">
+            <div id="tabs-container" class="my-5" v-if="disableTabs !== 'true'">
                 <div class="header flex" style="margin-bottom: -1px;">
                     <div v-for="( tab , identifier ) of form.tabs" @click="toggle( identifier )" :class="tab.active ? 'border-b-0 bg-white' : 'border bg-gray-200'" class="tab rounded-tl rounded-tr border border-gray-400  px-3 py-2 text-gray-700 cursor-pointer" style="margin-right: -1px">{{ tab.label }}</div>
                 </div>

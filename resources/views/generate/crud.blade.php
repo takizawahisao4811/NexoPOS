@@ -128,7 +128,8 @@ class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends CrudService
                         @foreach( $Schema::getColumnListing( $table_name ) as $column )[
                             'type'  =>  'text',
                             'name'  =>  '{{ $column }}',
-                            'label' =>  __( '{{ ucwords( $column ) }}' )
+                            'label' =>  __( '{{ ucwords( $column ) }}' ),
+                            'value' =>  $entry->{{ $column }} ?? '',
                         ], @endforeach
                     ]
                 ]
@@ -324,7 +325,7 @@ class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends CrudService
     public function getLinks()
     {
         return  [
-            'list'  =>  '{{ strtolower( trim( $route_name ) ) }}',
+            'list'      =>  '{{ strtolower( trim( $route_name ) ) }}',
             'create'    =>  '{{ strtolower( trim( $route_name ) ) }}/create',
             'edit'      =>  '{{ strtolower( trim( $route_name ) ) }}/edit/#'
         ];
