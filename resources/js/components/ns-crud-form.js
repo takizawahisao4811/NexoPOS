@@ -58,7 +58,7 @@ const nsCrud    =   Vue.component( 'ns-crud-form', {
 
             nsHttpClient[ this.submitMethod ? this.submitMethod.toLowerCase() : 'post' ]( this.submitUrl, this.formValidation.extractForm( this.form ) )
                 .subscribe( result => {
-                    if ( result.data.type === 'success' ) {
+                    if ( result.data.status === 'success' ) {
                         return document.location   =   this.returnLink;
                     }
                     this.formValidation.enableForm( this.form );

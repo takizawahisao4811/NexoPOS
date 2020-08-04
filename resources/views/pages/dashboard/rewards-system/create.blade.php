@@ -13,8 +13,8 @@
             submit-method="{{ $submitMethod ?? 'POST' }}"
             submit-url="{{ $submitUrl }}"
             disable-tabs="true"
-            src="{{ $srcUrl }}"
-            :rules="{{ $reward->rules ?? [] }}"
+            src="{{ $src }}"
+            :rules="{{ $reward->rules ?? '[]' }}"
             >
             <template v-slot:title>{{ $mainFieldLabel ?? __( 'Reward System Name' ) }}</template>
             <template v-slot:save>{{ $saveButton ?? __( 'Save' ) }}</template>
