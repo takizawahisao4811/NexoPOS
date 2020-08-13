@@ -5,7 +5,7 @@ use Illuminate\Http\Request;
 use App\Services\CrudService;
 use App\Services\Helper;
 use App\Models\User;
-use Hook;
+use TorMorten\Eventy\Facades\Events as Hook;
 use App\Models\CustomerGroup;
 use App\Models\RewardSystem;
 use Exception;
