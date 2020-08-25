@@ -24,7 +24,7 @@ class ModuleUploadRequest extends FormRequest
     public function rules()
     {
         return [
-            'module'    =>  'required|file|size:10000|mimes:application/zip'
+            'module'    =>  'required|mimes:zip'
         ];
     }
 }
