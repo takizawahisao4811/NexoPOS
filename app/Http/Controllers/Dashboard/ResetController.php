@@ -59,7 +59,11 @@ class ResetController extends DashboardController
 
     public function truncateWithDemo( Request $request )
     {
-        Artisan::call( 'db:seed' );
+        if ( $request->input( 'mode' ) === 'wipe_plus_grocery' ) {
+            Artisan::call( 'db:seed --class=FirstDemoSeeder' );
+        } else {
+            Artisan::call( 'db:seed' );
+        }
 
         return [
             'status'    =>  'success',
