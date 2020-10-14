@@ -21,12 +21,12 @@ class OrderTest extends TestCase
             'password'  =>  env( 'TEST_PASSWORD' )
         ]);
 
-        $product    =   Product::withStockEnabled()->firstOrfail();
+        $product    =   Product::withStockDisabled()->firstOrfail();
 
         $response   =   $this->withSession( $this->app[ 'session' ]->all() )
             ->json( 'POST', 'api/nexopos/v4/orders', [
                 'customer_id'           =>  1,
-                'type'                  =>  [ 'identifier' => 'cash' ],
+                'type'                  =>  [ 'identifier' => 'takeaway' ],
                 'discount_type'         =>  'percentage',
                 'discount_percentage'   =>  2.5,
                 'addresses'             =>  [
@@ -52,7 +52,7 @@ class OrderTest extends TestCase
                 ],
                 'payments'              =>  [
                     [
-                        'identifier'    =>  'cash',
+                        'identifier'    =>  'cash-payment',
                         'amount'        =>  60 + 150
                     ]
                 ]
