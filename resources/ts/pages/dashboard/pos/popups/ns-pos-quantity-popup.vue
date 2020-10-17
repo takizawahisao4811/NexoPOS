@@ -22,7 +22,7 @@
     </div>
 </template>
 <script>
-import { nsHttpClient, nsSnackBar } from '../../../../bootstrap';
+import { nsHttpClient, nsSnackBar } from '@/bootstrap';
 export default {
     data() {
         return {
