@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use App\Models\Product;
+use App\Models\User;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class OrderTest extends TestCase
@@ -16,12 +18,11 @@ class OrderTest extends TestCase
      */
     public function testPostingOrder()
     {
-        $this->json( 'POST', 'auth/sign-in', [
-            'username'  =>  env( 'TEST_USERNAME' ),
-            'password'  =>  env( 'TEST_PASSWORD' )
-        ]);
+        Sanctum::actingAs(
+            User::find(98),
+            ['*']
+        );
 
-        // $product    =   Product::withStockDisabled()->firstOrfail();
         $product    =   Product::find(1);
         $unit       =   $product->unit_quantities()->where( 'quantity', '>', 0 )->first();
         $subtotal   =   $unit->sale_price * 5;
