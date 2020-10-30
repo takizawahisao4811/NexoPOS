@@ -13,6 +13,9 @@ class ComputeDayReportJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    /**
+     * @var ReportService
+     */
     public $reportService;
 
     /**

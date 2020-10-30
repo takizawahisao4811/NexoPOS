@@ -389,8 +389,8 @@ class {{ ucwords( $Str::camel( $resource_name ) ) }}Crud extends CrudService
             'list'      =>  url( 'dashboard/' . '{{ strtolower( trim( $route_name ) ) }}' ),
             'create'    =>  url( 'dashboard/' . '{{ strtolower( trim( $route_name ) ) }}/create' ),
             'edit'      =>  url( 'dashboard/' . '{{ strtolower( trim( $route_name ) ) }}/edit/' ),
-            'post'      =>  url( 'dashboard/' . '{{ strtolower( trim( $route_name ) ) }}' ),
-            'put'       =>  url( 'dashboard/' . '{{ strtolower( trim( $route_name ) ) }}/' . '' ),
+            'post'      =>  url( 'api/nexopos/v4/crud/' . '{{ strtolower( trim( $namespace ) ) }}' ),
+            'put'       =>  url( 'api/nexopos/v4/crud/' . '{{ strtolower( trim( $namespace ) ) }}/{id}' . '' ),
         ];
     }
 
