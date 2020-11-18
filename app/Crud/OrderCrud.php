@@ -442,7 +442,6 @@ class OrderCrud extends CrudService
         $entry->{ '$checked' }  =   false;
         $entry->{ '$toggled' }  =   false;
         $entry->{ '$id' }       =   $entry->id;
-
         $entry->total           =   ( string ) ns()->currency->define( $entry->total );
         $entry->discount        =   ( string ) ns()->currency->define( $entry->discount );
 
@@ -483,6 +482,9 @@ class OrderCrud extends CrudService
             break;
             case Order::PAYMENT_REFUNDED : 
                 $entry->{ '$cssClass' }             =   'bg-red-200 border-red-300 border text-sm';
+            break;
+            case Order::PAYMENT_PARTIALLY_REFUNDED : 
+                $entry->{ '$cssClass' }             =   'bg-orange-200 border-orange-300 border text-sm';
             break;
         }
 
