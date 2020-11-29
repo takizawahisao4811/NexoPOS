@@ -9,8 +9,8 @@ export default {
     name: 'ns-sale-report',
     data() {
         return {
-            startDate: null,
-            endDate: null,
+            startDate: moment(),
+            endDate: moment(),
             orders: []
         }
     },
@@ -29,7 +29,7 @@ export default {
         totalTaxes() {
             if ( this.orders.length > 0 ) {
                 return this.orders
-                    .map( order => order.taxes )
+                    .map( order => order.tax_value )
                     .reduce( ( b, a ) => b + a );
             }
             return 0;

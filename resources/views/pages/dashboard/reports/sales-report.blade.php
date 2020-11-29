@@ -10,7 +10,7 @@
                 <p class="text-gray-600">{{ $description ?? __( 'No Description Provided' ) }}</p>
             </div>
         </div>
-        <ns-sale-report inline-template>
+        <ns-sale-report inline-template v-cloak>
             <div id="report-section" class="px-4">
                 <div class="flex -mx-2">
                     <div class="px-2">
@@ -62,7 +62,7 @@
                                     <tr v-for="order of orders" :key="order.id">
                                         <td class="p-2 border border-blue-200 bg-white">@{{ order.code }}</td>
                                         <td class="p-2 border text-right border-blue-200 bg-white">@{{ order.discount | currency }}</td>
-                                        <td class="p-2 border text-right border-blue-200 bg-white">@{{ order.taxes | currency }}</td>
+                                        <td class="p-2 border text-right border-blue-200 bg-white">@{{ order.tax_value | currency }}</td>
                                         <td class="p-2 border text-right border-blue-200 bg-white">@{{ order.total | currency }}</td>
                                     </tr>
                                 </tbody>
