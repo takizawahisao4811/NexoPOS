@@ -24,17 +24,14 @@ class CreateUnitGroupTest extends TestCase
         );
 
         $response       =   $this->withSession( $this->app[ 'session' ]->all() )
-            ->json( 'POST', 'api/nexopos/v4/units-groups', [
+            ->json( 'POST', 'api/nexopos/v4/crud/ns.units-groups', [
                 'name'          =>  __( 'Liquids' ),
-                'author'        =>  Auth::id()
             ]);
 
         $response->assertJson([
             'status'    =>  'success'
         ]);
-        
-        $response = $this->get('/');
-
+                
         $response->assertStatus(200);
     }
 }
