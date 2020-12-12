@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\DashboardDayAfterCreatedEvent;
 use App\Services\DateService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,6 +13,11 @@ class DashboardDay extends NsModel
 
     public $timestamps  =   false;
     protected $table    =   'nexopos_' . 'dashboard_days';
+
+    protected $dispatchesEvents   =   [
+        'saved'     =>  DashboardDayAfterCreatedEvent::class,
+        'updated'   =>  DashboardDayAfterCreatedEvent::class,
+    ];
 
     public function scopeFrom( $query, $param )
     {
