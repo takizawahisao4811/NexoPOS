@@ -38,7 +38,7 @@ class StoreApproveStockTransferTest extends TestCase
         $sourceStore                =   Store::first();
         $destinationStore           =   Store::where( 'id', '<>',  $sourceStore->id )->first();
 
-        ns()->store->setStore( $sourceStore );
+        Store::switchTo( $sourceStore );
 
         $products           =   Product::withStockEnabled()
             ->get()
@@ -76,7 +76,7 @@ class StoreApproveStockTransferTest extends TestCase
          * we need to check if the provided store was existing and what was 
          * the provided stock at that moment.
          */
-        ns()->store->setStore( $destinationStore );
+        Store::switchTo( $destinationStore );
 
         $products->each( function( Product $product ) {
             $destinationStoreProduct    =   Product::sku( $product->sku )->first();
@@ -93,6 +93,8 @@ class StoreApproveStockTransferTest extends TestCase
         $response       =   $this->withSession( $this->app[ 'session' ]->all() )
             ->json( 'get', 'api/stock-transfers/approve/' . $responseData[ 'data' ][ 'transaction' ][ 'id' ] );
 
+        Store::switchTo( $destinationStore );
+
         $products->each( function( $product ) use ( $response ) {
             $destinationStoreProduct    =   Product::sku( $product->sku )->first();
             
@@ -107,11 +109,11 @@ class StoreApproveStockTransferTest extends TestCase
 
             if ( ( float )( $product->newQuantity - $product->originalQuantity ) != ( float ) 2 ) {
                 throw new Exception( sprintf( 
-                    __( 'After transfect is approved, the stock has\'nt been updated : before => %s, after => %s, expected => %s, got => %s'), 
+                    __( 'After transfect is approved, the stock has\'nt been updated : before => %s, after => %s, provided => %s, expected => %s'), 
                     $product->originalQuantity, 
                     $product->newQuantity,
                     2,
-                    $product->newQuantity - $product->originalQuantity
+                    $product->originalQuantity + 2
                 ) );
             }
         });
