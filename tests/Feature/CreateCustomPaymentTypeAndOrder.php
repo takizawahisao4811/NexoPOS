@@ -86,7 +86,7 @@ class CreateCustomPaymentTypeAndOrder extends TestCase
                 'products'              =>  [
                     [
                         'product_id'            =>  $product->id,
-                        'quantity'              =>  5,
+                        'quantity'              =>  1,
                         'unit_price'            =>  12,
                         'unit_quantity_id'      =>  $unit->id,
                     ]
@@ -102,5 +102,7 @@ class CreateCustomPaymentTypeAndOrder extends TestCase
             ]);
         
         $response->assertJsonPath( 'data.order.payment_status', Order::PAYMENT_PAID );
+        $response   =   json_decode( $response->getContent(), true );
+        $this->assertTrue( $response[ 'data' ][ 'order' ][ 'payments' ][0][ 'identifier' ] === 'paypal-payment', 'Invalid payment identifier detected.' );
     }
 }
