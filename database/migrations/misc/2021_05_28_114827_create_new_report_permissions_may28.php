@@ -37,6 +37,6 @@ class CreateNewReportPermissionsMay28 extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('new_report_permissions_may28');
+        // 
     }
 }
