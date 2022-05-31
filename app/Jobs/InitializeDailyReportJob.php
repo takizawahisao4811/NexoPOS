@@ -33,6 +33,6 @@ class InitializeDailyReportJob implements ShouldQueue
          * @var ReportService
          */
         $reportService      =   app()->make( ReportService::class );
-        $reportService->initializeDailyReport();
+        $reportService->computeDayReport();
     }
 }
