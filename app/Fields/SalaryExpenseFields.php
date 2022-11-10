@@ -11,7 +11,7 @@ use App\Services\Helper;
 
 class SalaryExpenseFields extends FieldsService
 {
-    protected $identifier = 'ns.salary-expenses';
+    protected static $identifier = 'ns.salary-expenses';
 
     public function __construct( Expense $expense = null )
     {
@@ -61,7 +61,7 @@ class SalaryExpenseFields extends FieldsService
             ], [
                 'label' => __( 'Recurring' ),
                 'validation' => 'required|min:5',
-                'name' => 'reccuring',
+                'name' => 'recurring',
                 'type' => 'hidden',
             ], [
                 'label' => __( 'type' ),
