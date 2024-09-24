@@ -20,7 +20,7 @@ class OrderPaymentAfterCreatedEvent
      */
     public function __construct( public OrderPayment $orderPayment)
     {
-        //
+        $orderPayment->load( 'order.customer' );
     }
 
     /**

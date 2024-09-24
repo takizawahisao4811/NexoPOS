@@ -22,7 +22,6 @@ class CashRegisterHistoryAfterDeletedEventListener
      */
     public function handle( CashRegisterHistoryAfterDeletedEvent $event): void
     {
-        $event->registerHistory->load( 'register' );
-        $this->cashRegistersService->refreshCashRegister( $event->registerHistory->register );
+        // ...
     }
 }
