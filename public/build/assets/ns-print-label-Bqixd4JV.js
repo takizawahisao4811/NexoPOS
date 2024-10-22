@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:public/build/assets/ns-print-label-Bqixd4JV.js
 import{_ as x}from"./currency-Dtag6qPd.js";import{m as P,r as y,o as n,c as l,a as t,C as h,n as k,F as u,b as p,t as o,e as a,B as S,f as v,w as g,i as C,g as w}from"./runtime-core.esm-bundler-DYLTeUDs.js";import{v as $}from"./bootstrap-Dqimdg2y.js";import{_ as U}from"./_plugin-vue_export-helper-DlAUqK2U.js";import"./chart-D2s_fKm5.js";const F=defineComponent({name:"ns-print-label-settings",props:["popup"],template:`
+========
+import{_ as x}from"./currency-Dtag6qPd.js";import{m as P,r as y,o as n,c as l,a as t,C as h,n as k,F as u,b as p,t as o,e as a,B as S,f as v,w as g,i as C,g as w}from"./runtime-core.esm-bundler-DzqFO6Tt.js";import{v as $}from"./bootstrap-DbyJYEXV.js";import{_ as U}from"./_plugin-vue_export-helper-DlAUqK2U.js";import"./chart-D2s_fKm5.js";const F=defineComponent({name:"ns-print-label-settings",props:["popup"],template:`
+>>>>>>>> 882a051a (Changelog:):public/build/assets/ns-print-label-CCCsJ3IV.js
     <div>
         <div class="shadow-lg ns-box w-95vw md:w-2/5-screen">
             <div class="border-b ns-box-body p-2 flex justify-between items-center">
