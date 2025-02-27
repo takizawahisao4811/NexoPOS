@@ -1,7 +1,9 @@
 .ns-numpad-key {
+    
     @apply text-fontcolor border-numpad-edge;
+
     &:hover {
-        @apply bg-numpad-hover border-numpad-hover-edge;
+        @apply bg-secondary border-tertiary;
     }
     &.error:hover, &.error.active {
         @apply text-white bg-error-secondary border-error-secondary;

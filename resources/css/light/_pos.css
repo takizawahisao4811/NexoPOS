@@ -161,18 +161,18 @@
             }
 
             #cart-bottom-buttons {
-                @apply border-pos-button-edge; 
+                @apply border-pos-button-edge text-white; 
 
                 #pay-button {
-                    @apply bg-success-primary text-fontcolor border-r border-success-primary;
+                    @apply bg-success-secondary border-r border-success-secondary;
 
                     &:hover, &:active {
-                        @apply bg-success-secondary;
+                        @apply bg-success-tertiary/80;
                     }
                 }
 
                 #hold-button {
-                    @apply bg-info-secondary text-fontcolor border-r border-info-secondary;
+                    @apply bg-info-secondary border-r border-info-secondary;
 
                     &:hover, &:active {
                         @apply bg-info-tertiary;
@@ -180,7 +180,7 @@
                 }
 
                 #discount-button {
-                    @apply bg-box-background border-r border-pos-button-edge text-fontcolor;
+                    @apply bg-box-background border-r text-fontcolor border-pos-button-edge;
 
                     &:hover, &:active {
                         @apply bg-input-button-active;
@@ -188,7 +188,7 @@
                 }
 
                 #void-button {
-                    @apply bg-error-primary text-fontcolor border-pos-button-edge hover:bg-error-secondary;
+                    @apply bg-error-primary border-pos-button-edge hover:bg-error-secondary;
 
                     &:hover, &:active {
                         @apply bg-error-secondary;
