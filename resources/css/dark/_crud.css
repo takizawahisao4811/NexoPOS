@@ -98,7 +98,7 @@
     }
 }
 
-#crud-form {
+#crud-form, #product-form {
     label[for="title"] {
         @apply text-fontcolor;
     }

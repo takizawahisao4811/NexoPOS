@@ -7,6 +7,12 @@
 
     /** Surfaces */
     --color-surface: var( --color-gray-900 );
+    --color-aside-background: var( --color-slate-950 );
+    --color-aside-color: var( --color-fontcolor );
+    --color-aside-menu-background: var( --color-slate-950 );
+    --color-aside-menu-background-hover: var( --color-slate-950 );
+    --color-aside-submenu-background: var( --color-slate-900 );
+    --color-aside-submenu-background-hover: var( --color-slate-800 );
     --color-soft-primary: rgb( 75 85 99 );
     --color-soft-secondary: rgb( 107 114 128 );
     --color-soft-tertiary: rgb( 156 163 175 );

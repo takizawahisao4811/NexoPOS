@@ -57,7 +57,7 @@
         }
         
         .ns-inset-button {
-            @apply border-gray-900;
+            @apply border-input-edge;
             &.active, &:hover {
                 @apply border-transparent;
             }
